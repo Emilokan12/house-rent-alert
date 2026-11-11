@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Local database
+rentals.db
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store

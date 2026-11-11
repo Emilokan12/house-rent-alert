@@ -1,0 +1,10 @@
+requests
+beautifulsoup4
+sqlalchemy
+pydantic
+fastapi
+uvicorn
+jinja2
+python-multipart
+python-dotenv
+apscheduler

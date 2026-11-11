@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listings - House Rent Alert</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav><a href="/">Criteria</a> | <a href="/properties">Listings</a></nav>
+  <h1>Saved listings ({{ properties | length }})</h1>
+
+  {% for p in properties %}
+  <div class="card">
+    <h3>{{ p.title or "Untitled listing" }}</h3>
+    <p class="price">
+      {% if p.price %}₦{{ "{:,.0f}".format(p.price) }}{% else %}Price not listed{% endif %}
+    </p>
+    <p>📍 {{ p.location or "Location not listed" }}</p>
+    <p>🛏 {{ p.bedrooms if p.bedrooms is not none else "?" }} bed(s)</p>
+    <p class="meta">
+      {{ p.source }} · {{ p.created_at.strftime("%d %b %Y, %H:%M") }}
+      {% if p.notified %}· ✅ alerted{% endif %}
+    </p>
+    <a href="{{ p.url }}" target="_blank" rel="noopener">View listing</a>
+  </div>
+  {% else %}
+  <p>No listings yet. Run the scraper first.</p>
+  {% endfor %}
+</body>
+</html>

@@ -28,7 +28,7 @@ def fetch_page(url: str) -> BeautifulSoup | None:
 def clean_price(text: str | None) -> float | None:
     if not text:
         return None
-    digits = re.sub(r"[^\d]", "", text.split("/")[0])  # "₦ 25,000,000/year" -> "25000000"
+    digits = re.sub(r"[^\d]", "", text.split("/")[0])
     return float(digits) if digits else None
 
 
@@ -78,7 +78,7 @@ def scrape_page(url: str) -> list[PropertyIn]:
 def scrape_pages(base_url: str, pages: int = 3) -> list[PropertyIn]:
     results = []
     for page in range(1, pages + 1):
-        url = base_url if page == 1 else f"{base_url}?page={page}"   # adjust to the real pattern
+        url = base_url if page == 1 else f"{base_url}?page={page}"
         results.extend(scrape_page(url))
     return results
 

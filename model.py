@@ -57,7 +57,7 @@ def save_property(data: PropertyIn) -> Property | None:
         return prop
 
 
-def get_unnotified() -> list[Property]:
+def get_unnotified():
     with Session() as session:
         return session.query(Property).filter_by(notified=False).all()
 
@@ -66,16 +66,16 @@ def mark_notified(prop_id: int) -> None:
         session.query(Property).filter_by(id=prop_id).update({"notified" : True})
         session.commit()
 
-def get_all() -> list[Property]:
+def get_all():
     with Session() as session:
         return session.query(Property).order_by(Property.created_at.desc()).all()
 
 DEFAULT_CRITERIA = {"max_price": None, "min_bedrooms": None, "locations": []}
 
 
-def save_criteria(data: CriteriaIn) -> None:
+def save_criteria(data: CriteriaIn):
     with Session() as session:
-        row = session.get(Criteria, 1)      # always row id 1 (single user)
+        row = session.get(Criteria, 1)
         if row is None:
             row = Criteria(id=1)
             session.add(row)
@@ -85,7 +85,7 @@ def save_criteria(data: CriteriaIn) -> None:
         session.commit()
 
 
-def get_criteria() -> dict:
+def get_criteria():
     with Session() as session:
         row = session.get(Criteria, 1)
         if row is None:

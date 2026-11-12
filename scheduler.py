@@ -1,4 +1,3 @@
-# scheduler.py
 from apscheduler.schedulers.background import BackgroundScheduler
 from model import save_property
 from scraper import scrape_pages

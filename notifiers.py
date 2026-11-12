@@ -33,7 +33,6 @@ def send_message(text: str) -> bool:
 
 
 def notify_new() -> int:
-    """Send alerts for unnotified listings that match your filters."""
     sent = 0
     for prop in filter_properties(get_unnotified()):
         if send_message(format_message(prop)):

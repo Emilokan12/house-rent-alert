@@ -19,7 +19,10 @@
     <label>Locations (comma separated)
       <input type="text" name="locations" value="{{ criteria.locations | join(', ') }}">
     </label>
+    <div class="buttons">
     <button type="submit">Save</button>
+    <button type="button" onclick="document.querySelectorAll('form input').forEach(i => i.value = '')">Clear</button>
+    </div>
   </form>
 </body>
 </html>

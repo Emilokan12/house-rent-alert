@@ -7,9 +7,12 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <nav><a href="/">Criteria</a> | <a href="/properties">Listings</a></nav>
-  <h1>Saved listings ({{ properties | length }})</h1>
-
+  <nav>
+  <a href="/">Criteria</a> | <a href="/properties">Listings</a> |
+  <form method="post" action="/logout" style="display:inline">
+    {{ user.email }} <button type="submit">Log out</button>
+  </form>
+</nav>
   {% for p in properties %}
   <div class="card">
     <h3>{{ p.title or "Untitled listing" }}</h3>

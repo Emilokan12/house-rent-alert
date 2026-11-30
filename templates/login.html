@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - House Rent Alert</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Log in</h1>
+  {% if error %}<p style="color:#c0392b">{{ error }}</p>{% endif %}
+  <form method="post" action="/login">
+    <label>Email <input type="email" name="email" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit">Log in</button>
+  </form>
+  <p>No account? <a href="/register">Register</a></p>
+</body>
+</html>

@@ -7,7 +7,12 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <nav><a href="/">Criteria</a> | <a href="/properties">Listings</a></nav>
+  <nav>
+    <a href="/">Criteria</a> | <a href="/properties">Listings</a> |
+    <form method="post" action="/logout" style="display:inline">
+      {{ user.email }} <button type="submit">Log out</button>
+    </form>
+  </nav>
   <h1>Your rent alert criteria</h1>
   <form method="post" action="/criteria">
     <label>Max price per year (₦)
@@ -20,8 +25,8 @@
       <input type="text" name="locations" value="{{ criteria.locations | join(', ') }}">
     </label>
     <div class="buttons">
-    <button type="submit">Save</button>
-    <button type="button" onclick="document.querySelectorAll('form input').forEach(i => i.value = '')">Clear</button>
+      <button type="submit">Save</button>
+      <button type="button" onclick="document.querySelectorAll('form input').forEach(i => i.value = '')">Clear</button>
     </div>
   </form>
 </body>

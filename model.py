@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict
-from sqlalchemy import Integer, Float, String, Boolean, DateTime, ForeignKey, UniqueConstraint, select
+from sqlalchemy import Integer, Float, String, DateTime, ForeignKey, UniqueConstraint, select
 from sqlalchemy.orm import Mapped, mapped_column
 from datetime import datetime, timezone
 from database import Base, engine, Session
@@ -130,7 +130,7 @@ def create_user(email: str, password: str) -> User | None:
     email = email.strip().lower()
     with Session() as session:
         if session.query(User).filter_by(email=email).first():
-            return None                      # email already registered
+            return None                     
         user = User(email=email, password_hash=hash_password(password))
         session.add(user)
         session.commit()
@@ -143,7 +143,7 @@ def authenticate(email: str, password: str) -> User | None:
         user = session.query(User).filter_by(email=email.strip().lower()).first()
         if user and verify_password(password, user.password_hash):
             return user
-        return None                          # same result for wrong email or wrong password
+        return None                       
 
 
 def get_user(user_id: int) -> User | None:

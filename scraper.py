@@ -13,6 +13,7 @@ HEADERS = {
                   "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 }
 
+# FUNCTIONS TO SCRAPE PROPERTY LISTINGS FROM PROPERTYPRO.NG
 def fetch_page(url: str) -> BeautifulSoup | None:
     try:
         response = requests.get(url, headers=HEADERS, timeout=15)

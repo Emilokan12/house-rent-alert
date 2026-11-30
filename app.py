@@ -6,7 +6,7 @@ from model import CriteriaIn, save_criteria, get_criteria, get_all
 from contextlib import asynccontextmanager
 import scheduler
 
-
+# FASTAPI APPLICATION SETUP
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     scheduler.start()

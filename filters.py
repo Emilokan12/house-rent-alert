@@ -1,5 +1,6 @@
 from model import Property, get_criteria
 
+# FUNCTIONS TO FILTER PROPERTIES BASED ON CRITERIA
 def matches(prop: Property, criteria: dict) -> bool:
     max_price = criteria.get("max_price")
     min_beds = criteria.get("min_bedrooms")

@@ -9,7 +9,7 @@ URLS = [
 
 scheduler = BackgroundScheduler()
 
-
+# FUNCTION TO RUN THE SCRAPER AND NOTIFY USERS
 def run_job():
     print("Job started")
     saved = 0

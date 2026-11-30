@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from model import Property, get_unnotified, mark_notified
 from filters import filter_properties
 
+# FUNCTIONS TO SEND TELEGRAM NOTIFICATIONS
 load_dotenv()
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")

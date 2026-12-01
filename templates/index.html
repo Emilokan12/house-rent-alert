@@ -29,5 +29,17 @@
       <button type="button" onclick="document.querySelectorAll('form input').forEach(i => i.value = '')">Clear</button>
     </div>
   </form>
+  
+  <h2>Telegram alerts</h2>
+  {% if user.telegram_chat_id %}
+    <p>✅ Telegram is connected.</p>
+  {% elif tg_link %}
+    <p>1. Open this link and press <b>Start</b>:<br><a href="{{ tg_link }}" target="_blank">{{ tg_link }}</a></p>
+    <p>2. Come back here and refresh.</p>
+  {% else %}
+    <form method="post" action="/connect-telegram">
+      <button type="submit">Connect Telegram</button>
+    </form>
+  {% endif %}
 </body>
 </html>

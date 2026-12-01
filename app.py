@@ -7,10 +7,9 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 from model import (CriteriaIn, save_criteria, get_criteria, get_all,
-                   create_user, authenticate, get_user)
+                   create_user, authenticate, get_user,create_link_code)
 
 load_dotenv()
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -18,13 +17,14 @@ async def lifespan(app: FastAPI):
     yield
     # scheduler.stop()
 
+BOT_USERNAME = os.getenv("TELEGRAM_BOT_USERNAME")
+
 
 app = FastAPI(lifespan=lifespan)
 app.add_middleware(SessionMiddleware, secret_key=os.getenv("SECRET_KEY"),
                    max_age=60 * 60 * 24 * 14, same_site="lax")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
-
 
 # LOGIN / AUTHENTICATION
 class NotLoggedIn(Exception):
@@ -87,9 +87,11 @@ def logout(request: Request):
 # ROUTES TO DISPLAY PAGES AND HANDLE CRITERIA   
 @app.get("/")
 def index(request: Request, user=Depends(current_user)):
+    tg_link = None
+    if not user.telegram_chat_id and user.link_code:
+        tg_link = f"https://t.me/{BOT_USERNAME}?start={user.link_code}"
     return templates.TemplateResponse(request, "index.html",
-        {"criteria": get_criteria(user.id), "user": user})
-
+        {"criteria": get_criteria(user.id), "user": user, "tg_link": tg_link})
 
 @app.post("/criteria")
 def update_criteria(max_price: str = Form(""), min_bedrooms: str = Form(""),
@@ -106,3 +108,9 @@ def update_criteria(max_price: str = Form(""), min_bedrooms: str = Form(""),
 def properties(request: Request, user=Depends(current_user)):
     return templates.TemplateResponse(request, "properties.html",
         {"properties": get_all(), "user": user})
+
+# TELEGRAM BOT SETUP
+@app.post("/connect-telegram")
+def connect_telegram(user=Depends(current_user)):
+    create_link_code(user.id)
+    return RedirectResponse("/", status_code=303)

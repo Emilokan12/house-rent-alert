@@ -1,9 +1,11 @@
+import bcrypt
+import secrets
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import Integer, Float, String, DateTime, ForeignKey, UniqueConstraint, select
 from sqlalchemy.orm import Mapped, mapped_column
 from datetime import datetime, timezone
 from database import Base, engine, Session
-import bcrypt
+
 class PropertyIn(BaseModel):
     model_config = ConfigDict(from_attributes=True)
   
@@ -79,8 +81,12 @@ def save_property(data: PropertyIn) -> Property | None:
 # NOTIFICATION FUNCTIONS
 def get_unnotified_for(user_id: int) -> list[Property]:
     with Session() as session:
+        user = session.get(User, user_id)
         already_sent = select(Notification.property_id).where(Notification.user_id == user_id)
-        return session.query(Property).filter(Property.id.not_in(already_sent)).all()
+        return (session.query(Property)
+                .filter(Property.id.not_in(already_sent))
+                .filter(Property.created_at >= user.created_at)
+                .all())
 
 
 def mark_notified(user_id: int, prop_id: int) -> None:
@@ -149,3 +155,28 @@ def authenticate(email: str, password: str) -> User | None:
 def get_user(user_id: int) -> User | None:
     with Session() as session:
         return session.get(User, user_id)
+
+# TELEGRAM LINKING FUNCTIONS
+def create_link_code(user_id: int) -> str:
+    code = secrets.token_urlsafe(8)
+    with Session() as session:
+        session.query(User).filter_by(id=user_id).update({"link_code": code})
+        session.commit()
+    return code
+
+
+def link_telegram(code: str, chat_id) -> User | None:
+    with Session() as session:
+        user = session.query(User).filter_by(link_code=code).first()
+        if user is None:
+            return None
+        user.telegram_chat_id = str(chat_id)
+        user.link_code = None            # one-time use
+        session.commit()
+        session.refresh(user)
+        return user
+
+
+def get_linked_users() -> list[User]:
+    with Session() as session:
+        return session.query(User).filter(User.telegram_chat_id.is_not(None)).all()

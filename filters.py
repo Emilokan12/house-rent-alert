@@ -22,6 +22,5 @@ def matches(prop: Property, criteria: dict) -> bool:
     return True
 
 
-def filter_properties(props: list[Property]) -> list[Property]:
-    criteria = get_criteria()
+def filter_properties(props: list[Property], criteria: dict) -> list[Property]:
     return [p for p in props if matches(p, criteria)]
